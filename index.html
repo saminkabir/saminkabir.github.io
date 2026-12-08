@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <title>Ahmed Samin Yeaser Kabir</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ahmed Samin Yeaser Kabir, Ph.D. student at The Ohio State University working on vector databases and approximate nearest neighbor search (ANNS).">
 
   <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -26,6 +27,8 @@
       background: var(--bg);
       line-height: 1.6;
     }
+
+    a { color: var(--accent); }
 
     /* ---------- Top Navbar ---------- */
     .navbar {
@@ -129,6 +132,45 @@
       gap: 10px;
     }
 
+    /* ---------- Research Projects ---------- */
+    .project {
+      margin-bottom: 22px;
+    }
+
+    .project h3 {
+      font-size: 17px;
+      margin: 0 0 4px;
+    }
+
+    .project p {
+      margin: 0;
+    }
+
+    .project .status {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    /* ---------- Publications ---------- */
+    .pub-list {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .pub-list li {
+      margin-bottom: 14px;
+    }
+
+    .pub-title {
+      font-style: italic;
+    }
+
+    .pub-venue {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
     /* ---------- Shared Item Style ---------- */
     .item {
       display: grid;
@@ -149,8 +191,22 @@
       gap: 20px;
     }
 
+    .item-text {
+      flex: 1;
+    }
+
     .item-text strong {
       display: block;
+    }
+
+    .item-text ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 15px;
+    }
+
+    .item-text li {
+      margin-bottom: 4px;
     }
 
     .item-sub {
@@ -162,6 +218,16 @@
       color: var(--muted);
       font-size: 14px;
       white-space: nowrap;
+    }
+
+    /* ---------- Achievements ---------- */
+    .plain-list {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .plain-list li {
+      margin-bottom: 8px;
     }
 
     /* ---------- Responsive ---------- */
@@ -197,16 +263,16 @@
       <img src="profile.jpeg" alt="Profile photo" class="profile-pic">
 
       <h2>Ahmed Samin Yeaser Kabir</h2>
-      <div class="role">PhD Student | Researcher | Computer Science</div>
+      <div class="role">Ph.D. Student | Computer Science and Engineering</div>
 
       <div class="info">
         <div><i class="fa-solid fa-location-dot"></i> Columbus, Ohio, USA</div>
         <div><i class="fa-solid fa-building-columns"></i> The Ohio State University</div>
         <div><i class="fa-solid fa-envelope"></i>
-          <a href="mailto:kabir.36@buckeyemail.osu.edu">Email</a>
+          <a href="mailto:kabir.36@osu.edu">kabir.36@osu.edu</a>
         </div>
         <div><i class="fa-brands fa-github"></i>
-          <a href="https://github.com/deathstroke44">GitHub</a>
+          <a href="https://github.com/saminkabir">GitHub</a>
         </div>
         <div><i class="fa-brands fa-linkedin"></i>
           <a href="https://www.linkedin.com/in/samin-yeaser-715118158/">LinkedIn</a>
@@ -220,22 +286,88 @@
       <h1>About Me</h1>
 
       <p>
-        I am currently pursuing a PhD in Computer Science at
+        I am a Ph.D. student in Computer Science and Engineering at
         <strong>The Ohio State University</strong>, advised by
         <a href="https://www.paparrizos.org/">Prof. John Paparrizos</a>.
-        My research interests lie in <strong>Data Management and Data Mining</strong>.
+        My research focuses on <strong>vector databases and approximate nearest neighbor search (ANNS)</strong>,
+        spanning index design, vector compression, and automated index selection.
       </p>
 
       <p>
-        My current research focuses on <strong>Similarity Search and Vector Databases</strong>,
-        with <strong>two first-author manuscripts</strong> under review at
-        <strong>SIGMOD 2026</strong> and <strong>VLDB 2026</strong>.
+        I currently have two manuscripts under review, at <strong>ICDE 2027</strong> and <strong>SIGMOD 2027</strong>.
+        Before starting my Ph.D., I worked for three and a half years as a Software Engineer at
+        TigerIT Bangladesh Ltd., where I built large-scale government systems.
       </p>
 
       <p>
-        <strong>I am actively seeking opportunities</strong> for research collaborations,
-        internships, and academic positions. Please feel free to reach out.
+        <strong>I am actively seeking internship opportunities</strong> in vector search and data systems,
+        as well as research collaborations. Please feel free to reach out.
       </p>
+
+
+      <!-- Research -->
+      <div class="section">
+        <h2>🔬 Research</h2>
+
+        <div class="project">
+          <h3>Index Pairing for ANNS</h3>
+          <p>
+            Proposed an index-pairing paradigm that matches or outperforms tuned standalone indexes on
+            20 real-world datasets under equal search and construction latency budgets, reducing per-dataset tuning.
+            Shared vector storage across paired indexes lowers storage overhead and query latency.
+            Ongoing work extends the approach with secondary-index pruning for faster runtime and automated
+            model selection based on dataset characteristics.
+          </p>
+          <div class="status">Under review at ICDE 2027 · <a href="https://arxiv.org/abs/2612.00247">arXiv</a></div>
+        </div>
+
+        <div class="project">
+          <h3>Large-Scale ANNS Benchmark</h3>
+          <p>
+            Evaluated 50 ANNS methods spanning five algorithmic categories on 58 datasets with rigorous
+            statistical analysis, introduced a measure that aggregates query throughput across a recall range,
+            and revealed that modern quantization-based methods rival graph-based query efficiency with
+            substantially less memory.
+          </p>
+          <div class="status">Under review at SIGMOD 2027</div>
+        </div>
+
+        <div class="project">
+          <h3>Automated Index Selection</h3>
+          <p>
+            Developing a meta-learning AutoML framework that selects the optimal ANNS index for new datasets
+            via constrained multi-objective optimization, using surrogate models trained on 60 datasets.
+          </p>
+          <div class="status">In progress</div>
+        </div>
+
+        <div class="project">
+          <h3>Low-Bit Quantization</h3>
+          <p>
+            Designing a novel low-bit quantizer to enable efficient vector search on edge devices.
+          </p>
+          <div class="status">In progress</div>
+        </div>
+      </div>
+
+
+      <!-- Publications -->
+      <div class="section">
+        <h2>📄 Publications</h2>
+
+        <ol class="pub-list">
+          <li>
+            <strong>Ahmed Samin Yeaser Kabir</strong>, Xiao Luo, Dimitris Dimitropoulos, Nikos Mamoulis, John Paparrizos.
+            <span class="pub-title">Beyond Standalone Indexes: A Pairing Paradigm for Approximate Nearest Neighbor Search.</span>
+            <div class="pub-venue">Under review at ICDE 2027 · <a href="https://arxiv.org/abs/2612.00247">arXiv:2612.00247</a></div>
+          </li>
+          <li>
+            <strong>Ahmed Samin Yeaser Kabir</strong>, John Paparrizos.
+            Large-scale benchmark of approximate nearest neighbor search methods (title withheld for anonymous review).
+            <div class="pub-venue">Under review at SIGMOD 2027</div>
+          </li>
+        </ol>
+      </div>
 
 
       <!-- Education -->
@@ -246,8 +378,8 @@
           <img src="osu.png" class="item-logo" alt="OSU logo">
           <div class="item-content">
             <div class="item-text">
-              <strong>PhD Student in Computer Science and Engineering</strong>
-              <div class="item-sub">The Ohio State University (OSU), USA</div>
+              <strong>Ph.D. in Computer Science and Engineering</strong>
+              <div class="item-sub">The Ohio State University (OSU), USA · Advisor: Prof. John Paparrizos</div>
             </div>
             <div class="item-date">Aug 2023 – Present</div>
           </div>
@@ -270,16 +402,44 @@
         <h2>💼 Work Experience</h2>
 
         <div class="item">
+          <img src="osu.png" class="item-logo" alt="OSU logo">
+          <div class="item-content">
+            <div class="item-text">
+              <strong>Graduate Researcher and Graduate Teaching Assistant</strong>
+              <div class="item-sub">The Ohio State University · Columbus, Ohio</div>
+            </div>
+            <div class="item-date">Aug 2023 – Present</div>
+          </div>
+        </div>
+
+        <div class="item">
           <img src="tigerit_bangladesh_limited_logo.jpeg" class="item-logo" alt="TigerIT logo">
           <div class="item-content">
             <div class="item-text">
               <strong>Software Engineer</strong>
-              <div class="item-sub">TigerIT Bangladesh Ltd. · Full-time</div>
+              <div class="item-sub">TigerIT Bangladesh Ltd. · Full-time · Dhaka, Bangladesh</div>
+              <ul>
+                <li>Engineered full-stack features for two large-scale government platforms, the National Identification (NID) system and the NTMC intelligence system, using Angular, JSP, Spring Boot, and Flask; delivered approximately 200 APIs.</li>
+                <li>Designed and built a generic lookup module for NID and a report-generation module for NTMC from the ground up.</li>
+                <li>Developed a unified profiling feature in NTMC that consolidates individual records from multiple government systems.</li>
+                <li>Implemented data synchronization between the new NID system and its legacy predecessor.</li>
+                <li>Delivered cross-platform desktop and mobile mini-app features for CommChat and optimized desktop efficiency.</li>
+              </ul>
             </div>
-            <div class="item-date">Jan 2016 – Dec 2019</div>
+            <div class="item-date">Feb 2020 – Aug 2023</div>
           </div>
         </div>
 
+      </div>
+
+      <!-- Achievements -->
+      <div class="section">
+        <h2>🏆 Achievements</h2>
+
+        <ul class="plain-list">
+          <li><a href="https://codeforces.com/profile/God_of_thunder">Codeforces</a> Expert (peak rating 1675); <a href="https://www.codechef.com/users/kidflash">CodeChef</a> 5-star (peak rating 2004, top 2%); solved 1,000+ problems.</li>
+          <li>Runner-up, Code Samurai Hackathon; 18th place, SUB IUPC 2018; 36th place, ACM-ICPC NCPC 2018.</li>
+        </ul>
       </div>
 
     </main>
